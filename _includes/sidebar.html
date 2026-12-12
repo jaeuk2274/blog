@@ -1,25 +1,26 @@
 <div id="_yDrawer">
   <div id="_sidebar" class="sidebar">
-    <div class="sidebar-bg" style="background-color:{{ color }};background-image:url({{ image }})"></div>
+    <div class="sidebar-bg" style="background-color:#0f172a;background-image:linear-gradient(165deg, #0b1324 0%, #132340 55%, #1e3a5f 100%);"></div>
     <header class="sidebar-sticky" role="banner">
-      <br/>
       <div class="sidebar-about">
+        <a href="{{ '/about/' | relative_url }}" id="sidebar-avatar-wrap" aria-label="About Jaeuk Choi" style="position:relative;display:inline-block;width:84px;height:84px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,0.24);box-shadow:0 6px 18px rgba(0,0,0,0.32);margin-bottom:0.75rem;background:#0d182d;">
+          <img src="{{ '/assets/img/avatar-sidebar.webp' | relative_url }}" alt="Jaeuk Choi" style="width:100%;height:100%;object-fit:cover;display:block;margin:0;" />
+          <video id="sidebar-avatar-vid" muted playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:0;transition:opacity 0.25s ease;pointer-events:none;">
+            <source src="{{ '/assets/img/avatar-anim.mp4' | relative_url }}" type="video/mp4" />
+          </video>
+        </a>
         <h1><a id="_title" href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
-        {{ site.tagline | truncatewords:50 | markdownify }}
+        <p style="margin-top:0.35rem;line-height:1.45;color:rgba(255,255,255,0.9);">
+          Spring Study Archive<br/>
+          <span style="font-size:0.9rem;color:rgba(255,255,255,0.72);">2019 – 2020</span>
+        </p>
       </div>
 
-      <br/>
       <br/>
       <nav class="sidebar-nav heading" role="navigation">
         {% include nav.html %}
       </nav>
-    <br/>
-    <br/>
-      <div class="sidebar-box">
-        {% if author.picture %}
-          {% include srcset-img.html class="me" img=author.picture alt=author.name %}
-        {% endif %}
-      </div>
+      <br/>
       {{ site.description | truncatewords:50 | markdownify }}
       {% assign author = site.data.authors.first[1] %}
       {% if author.social %}
@@ -30,3 +31,25 @@
     </header>
   </div>
 </div>
+<script>
+  (function () {
+    var wrap = document.getElementById('sidebar-avatar-wrap');
+    var vid = document.getElementById('sidebar-avatar-vid');
+    if (!wrap || !vid) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    wrap.addEventListener('mouseenter', function () {
+      try {
+        vid.currentTime = 0;
+        var p = vid.play();
+        if (p && p.then) { p.then(function () { vid.style.opacity = '1'; }).catch(function () {}); }
+        else { vid.style.opacity = '1'; }
+      } catch (e) {}
+    });
+    function reset() {
+      vid.style.opacity = '0';
+      try { vid.pause(); } catch (e) {}
+    }
+    wrap.addEventListener('mouseleave', reset);
+    vid.addEventListener('ended', reset);
+  })();
+</script>

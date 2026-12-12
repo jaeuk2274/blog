@@ -1,5 +1,11 @@
 <span class="sr-only">Navigation:</span>
 <ul>
+  <li style="margin-bottom:0.5rem;">
+    <div class="list-wrapper">
+      <a class="sidebar-nav-item no-push-state" href="https://jaeuk2274.github.io/" style="font-weight:700;">Resume 보러가기 ↗</a>
+    </div>
+  </li>
+
   {% assign pages = site.pages %}
 
   {% for document in site.documents %}
@@ -8,12 +14,12 @@
 
   {% assign subpages = pages | where: "menu", false | sort: "order" %}
   {% assign pages = pages | where: "menu", true | sort: "order" %}
-  {% assign count = 0%}
+  {% assign count = 0 %}
   {% for node in pages %}
   {% assign count = count | plus: 1 %}
     <li>
       <input type="checkbox" id="list-item-{{ count }}"/>
-      <div  class="list-wrapper">
+      <div class="list-wrapper">
       <a class="sidebar-nav-item{% if page.url == node.url %} active{% endif %}" href="{{ node.url | relative_url }}">{{ node.title }}</a>
        {% if node.submenu %}<label class="folder" for="list-item-{{ count }}">▾</label>{% endif %}
     </div>
@@ -27,6 +33,5 @@
          {% endfor %}
      </ul>
     </li>
-
   {% endfor %}
 </ul>
